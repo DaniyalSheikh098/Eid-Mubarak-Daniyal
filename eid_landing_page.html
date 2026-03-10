@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+#page1, #page2{
+width:100%;
+}
+
+h1{
+font-size:48px;
+margin-bottom:40px;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+#khairBtn{
+position:relative;
+}
+
+#messageBtn{
+background:#ffd166;
+}
+
+#page2{
+display:none;
+flex-direction:column;
+}
+
+img{
+max-width:400px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.back{
+margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<div id="page1">
+<h1>EID Mubarak From Daniyal</h1>
+
+<button id="khairBtn">Khair Mubarak</button>
+<button id="messageBtn" onclick="openPage()">Write a Khair Mubarak Message</button>
+</div>
+
+<div id="page2">
+<h1>Write a Message</h1>
+
+<p>You can place any Eid image here.</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Eid_Mubarak.jpg" alt="Eid Mubarak">
+
+<div>
+<textarea rows="6" cols="40" placeholder="Write your Khair Mubarak message here..."></textarea>
+</div>
+
+<button class="back" onclick="goBack()">Back</button>
+</div>
+
+<script>
+const btn = document.getElementById('khairBtn');
+
+document.addEventListener('mousemove', function(e){
+ const rect = btn.getBoundingClientRect();
+ const distance = Math.hypot(e.clientX - (rect.left + rect.width/2), e.clientY - (rect.top + rect.height/2));
+
+ if(distance < 120){
+ const x = Math.random() * (window.innerWidth - 100);
+ const y = Math.random() * (window.innerHeight - 50);
+
+ btn.style.position='absolute';
+ btn.style.left = x + 'px';
+ btn.style.top = y + 'px';
+ }
+});
+
+function openPage(){
+ document.getElementById('page1').style.display='none';
+ document.getElementById('page2').style.display='block';
+ document.body.style.flexDirection='column';
+}
+
+function goBack(){
+ document.getElementById('page2').style.display='none';
+ document.getElementById('page1').style.display='block';
+ document.body.style.flexDirection='row';
+}
+</script>
+
+</body>
+</html>
